@@ -3,70 +3,240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Nasheed Player Pro</title>
+  <title>Nasheed Player Pro - Premium Music Experience</title>
   <link rel="stylesheet" href="css/style.css"/>
 </head>
 <body>
   <div class="app-container">
-    <!-- Sidebar -->
+    <!-- Sidebar Navigation -->
     <div class="sidebar">
-      <div class="logo">Nasheed Pro</div>
-      <div class="premium-badge" id="premiumBadge" style="display:none;">Premium User</div>
+      <div class="logo">🎵 Nasheed Pro</div>
+      <div class="premium-badge" id="premiumBadge" style="display:none;">✨ Premium User</div>
       <button id="newPlaylistBtn">+ New Playlist</button>
       <div id="playlistsList" class="playlists-list"></div>
     </div>
 
-    <!-- Main Area -->
+    <!-- Main Content Area -->
     <div class="main-content">
+      <!-- Header -->
       <header class="main-header">
-        <h1>Nasheed Player Pro</h1>
+        <h1>🎵 Nasheed Player Pro</h1>
         <div class="header-right">
-          <span>Welcome, <strong id="usernameDisplay">User</strong></span>
+          <span id="usernameDisplay" style="font-weight: 700;">User</span>
           <span id="userBadge"></span>
-
-          <button id="darkModeToggle">Dark Mode</button>
-          <a href="/logout" class="logout-btn">Logout</a>
+          <button id="darkModeToggle">🌙 Dark Mode</button>
+          <a href="/logout" class="logout-btn">🚪 Logout</a>
         </div>
       </header>
 
+      <!-- Search Bar -->
       <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search by title or artist..." autofocus/>
+        <input type="text" id="searchInput" placeholder="🔍 Search songs by title or artist..." autofocus/>
       </div>
 
-      <div class="song-grid" id="songGrid"></div>
+      <!-- Song Grid -->
+      <div class="song-grid" id="songGrid">
+        <p style="text-align: center; padding: 50px; color: #999; grid-column: 1/-1;">Loading songs...</p>
+      </div>
 
-      <!-- Player -->
+      <!-- Player Section -->
       <div class="player-section">
-        <div class="current-song" id="currentSongTitle">No song playing</div>
-        <div class="controls">
-          <button id="shuffleBtn">Shuffle</button>
-          <button id="prevBtn">Previous</button>
-          <button id="playPauseBtn">Play</button>
-          <button id="nextBtn">Next</button>
-          <button id="repeatBtn">Repeat</button>
+        <div class="current-song" id="currentSongTitle">🎶 No song playing</div>
+        
+        <!-- Unified Player Bar -->
+        <div class="unified-player">
+          <!-- Left: Shuffle & Prev -->
+          <div class="player-left">
+            <button id="shuffleBtn" class="control-btn" title="Shuffle">🔀</button>
+            <button id="prevBtn" class="control-btn" title="Previous">⏮️</button>
+          </div>
+          
+          <!-- Center: Play/Pause (Large Circle) -->
+          <div class="player-center">
+            <button id="playPauseBtn" class="play-pause-btn" title="Play">▶️</button>
+          </div>
+          
+          <!-- Right: Next & Repeat -->
+          <div class="player-right">
+            <button id="nextBtn" class="control-btn" title="Next">⏭️</button>
+            <button id="repeatBtn" class="control-btn" title="Repeat">🔁</button>
+          </div>
         </div>
+        
+        <!-- Progress Bar -->
         <div class="progress-section">
-          <span id="currentTime">0:00</span>
-          <input type="range" id="progress" value="0" min="0" max="100"/>
-          <span id="duration">0:00</span>
+          <span id="currentTime" class="time-display">0:00</span>
+          <input type="range" id="progress" class="progress-bar" value="0" min="0" max="100"/>
+          <span id="duration" class="time-display">0:00</span>
         </div>
-        <div class="volume-container">
-          Volume <input type="range" id="volume" min="0" max="1" step="0.01" value="0.7"/>
+        
+        <!-- Volume Control -->
+        <div class="volume-section">
+          <span class="volume-icon">🔊</span>
+          <input type="range" id="volume" class="volume-slider" min="0" max="1" step="0.01" value="0.7"/>
+          <span class="volume-label">Volume</span>
         </div>
       </div>
     </div>
   </div>
 
-  <form action="/upgrade" method="POST">
-  <button id="upgradeBtn">Upgrade to Premium 💎</button>
-</form>
+  <!-- Upgrade Button (for free users) -->
+  <button id="upgradeBtn" style="display: none;">💎 Upgrade to Premium</button>
 
+  <!-- Playlist Modal -->
+  <div class="modal" id="playlistModal">
+    <div class="modal-content playlist-modal-content">
+      <button class="modal-close" onclick="closePlaylistModal()">✕</button>
+      <div style="text-align: center;">
+        <h2 id="playlistTitle" style="font-size: 2rem; margin-bottom: 1rem;">📋 Playlist Songs</h2>
+        
+        <div id="playlistSongGrid" class="playlist-song-grid">
+          <p style="padding:20px; color:#999;">Loading songs...</p>
+        </div>
+        
+        <p style="margin-top:1rem; color:#666; font-size:0.9rem;">
+          Click a song to add it to this playlist
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Premium Upgrade Modal -->
+  <div class="modal" id="upgradeModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeUpgradeModal()">✕</button>
+      <div style="text-align: center;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">✨ Unlock Premium</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">
+          Get access to exclusive premium songs and features!
+        </p>
+        
+        <div style="background: linear-gradient(135deg, #ffd700, #ff9800); padding: 2rem; border-radius: 15px; color: #000; margin: 2rem 0;">
+          <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Premium Benefits 👑</h3>
+          <ul style="text-align: left; font-weight: 600; line-height: 2;">
+            <li>✅ Access to 50+ exclusive premium songs</li>
+            <li>✅ High-quality audio streaming</li>
+            <li>✅ No advertisements</li>
+            <li>✅ Download songs for offline listening</li>
+            <li>✅ Create unlimited playlists</li>
+            <li>✅ Priority customer support</li>
+            <li>✅ Early access to new songs</li>
+          </ul>
+        </div>
+
+        <div style="margin: 2rem 0;">
+          <p style="font-size: 3rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem;">$4.99<span style="font-size: 1.2rem;">/month</span></p>
+          <p style="color: #999; font-size: 0.95rem;">First month free! Cancel anytime.</p>
+        </div>
+
+        <form action="/upgrade" method="POST" style="display: inline;">
+          <button type="submit" style="width: 100%; padding: 16px; background: linear-gradient(135deg, #ffd700, #ff9800); color: #000; border: none; border-radius: 12px; font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; margin-bottom: 1rem;">
+            ✨ Upgrade Now
+          </button>
+        </form>
+
+        <p style="font-size: 0.9rem; color: #999;">
+          By upgrading, you agree to our <a href="#" style="color: var(--primary); text-decoration: none;">Terms of Service</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio Element -->
   <audio id="audioPlayer" preload="metadata"></audio>
+
+  <!-- Scripts -->
   <script src="js/player.js"></script>
   <script>
-    const params = new URLSearchParams(location.search);
-    const user = params.get("user");
-    if (user) document.getElementById("usernameDisplay").textContent = decodeURIComponent(user);
+    // Upgrade modal functions
+    function openUpgradeModal() {
+      document.getElementById('upgradeModal').classList.add('active');
+    }
+
+    function closeUpgradeModal() {
+      document.getElementById('upgradeModal').classList.remove('active');
+    }
+
+    // Playlist modal functions
+    function openPlaylistModal(playlistId, playlistName) {
+      document.getElementById('playlistTitle').textContent = `📋 ${playlistName}`;
+      document.getElementById('playlistModal').classList.add('active');
+      document.getElementById('playlistModal').dataset.playlistId = playlistId;
+      loadPlaylistSongs(playlistId);
+    }
+
+    function closePlaylistModal() {
+      document.getElementById('playlistModal').classList.remove('active');
+    }
+
+    // Open modal when upgrade button is clicked
+    const upgradeBtn = document.getElementById('upgradeBtn');
+    if (upgradeBtn) {
+      upgradeBtn.addEventListener('click', openUpgradeModal);
+    }
+
+    // Close modals when clicking outside
+    document.getElementById('upgradeModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeUpgradeModal();
+      }
+    });
+
+    document.getElementById('playlistModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePlaylistModal();
+      }
+    });
+
+    // Load songs for playlist
+    async function loadPlaylistSongs(playlistId) {
+      try {
+        const res = await fetch(`/api/playlists/${playlistId}/songs`);
+        const songs = await res.json();
+        const grid = document.getElementById('playlistSongGrid');
+        
+        if (!songs || songs.length === 0) {
+          grid.innerHTML = '<p style="padding:20px; color:#999;">No songs in this playlist yet.</p>';
+          return;
+        }
+        
+        grid.innerHTML = '';
+        songs.forEach(song => {
+          const card = document.createElement('div');
+          card.className = 'playlist-song-item';
+          card.innerHTML = `
+            <div class="song-info-compact">
+              <strong>${song.title}</strong>
+              <p>${song.artist || 'Unknown'}</p>
+            </div>
+            <button class="remove-btn" data-song-id="${song.id}" title="Remove">✕</button>
+          `;
+          grid.appendChild(card);
+        });
+        
+        // Setup remove buttons
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+          btn.onclick = async (e) => {
+            e.stopPropagation();
+            const songId = btn.dataset.songId;
+            if (confirm('Remove this song from playlist?')) {
+              try {
+                const res = await fetch(`/api/playlists/${playlistId}/songs/${songId}`, {
+                  method: 'DELETE'
+                });
+                if (res.ok) {
+                  loadPlaylistSongs(playlistId);
+                }
+              } catch (err) {
+                console.error('Error removing song:', err);
+              }
+            }
+          };
+        });
+      } catch (err) {
+        console.error('Error loading playlist songs:', err);
+      }
+    }
   </script>
 </body>
 </html>
